@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoja de Vida Interactiva | Desarrollador Backend & Software</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            accent: '#38bdf8',
+                            emerald: '#10b981',
+                            purple: '#a855f7'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0284c7;
+        }
+        /* Glow animation */
+        .glow-effect {
+            box-shadow: 0 0 25px -5px rgba(56, 189, 248, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen selection:bg-sky-500 selection:text-white relative">
+
+    <!-- Sticky Navigation -->
+    <nav class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-2 font-mono font-bold text-sky-400 text-lg hover:opacity-80 transition">
+                <i class="fa-solid fa-code text-emerald-400"></i>
+                <span>dev.profile<span class="text-emerald-400">()</span></span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#perfil" class="hover:text-sky-400 transition">Perfil</a>
+                <a href="#skills" class="hover:text-sky-400 transition">Habilidades</a>
+                <a href="#proyectos" class="hover:text-sky-400 transition">Proyectos</a>
+                <a href="#terminal" class="hover:text-sky-400 transition">Consola Terminal</a>
+                <a href="#experiencia" class="hover:text-sky-400 transition">Experiencia</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button onclick="openDeployGuideModal()" class="px-3 py-1.5 text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded-lg hover:bg-emerald-500/20 transition flex items-center gap-2">
+                    <i class="fa-brands fa-github text-sm"></i>
+                    <span>Publicar en GitHub Pages</span>
+                </button>
+                <button onclick="window.print()" class="p-2 text-slate-400 hover:text-white bg-slate-900 border border-slate-800 rounded-lg hover:bg-slate-800 transition" title="Imprimir / Guardar PDF">
+                    <i class="fa-solid fa-print"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative pt-12 pb-16 md:pt-20 md:pb-28 overflow-hidden">
+        <!-- Background light gradient circles -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/3 right-10 w-[300px] h-[300px] bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Details -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Disponible para Oportunidades Laborales / Junior Dev
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        Hola, soy <br/>
+                        <span class="bg-gradient-to-r from-sky-400 via-emerald-400 to-purple-400 bg-clip-text text-transparent">
+                            Desarrollador de Software
+                        </span>
+                    </h1>
+
+                    <p class="text-lg text-slate-400 leading-relaxed font-normal max-w-2xl">
+                        Técnico graduado por el <strong class="text-slate-200">SENA</strong> especializado en lógica backend con <strong class="text-sky-400">PHP (Laravel)</strong> y arquitectura de bases de datos relacionales en <strong class="text-emerald-400">MySQL</strong>. Enfocado en código limpio, análisis de requerimientos y soluciones escalables.
+                    </p>
+
+                    <!-- Contact Action Badges -->
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="copyToClipboard('tu.correo@email.com', 'Correo copiado al portapapeles')" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-sky-500/50 hover:bg-slate-800 text-slate-300 hover:text-white transition group text-sm font-medium">
+                            <i class="fa-solid fa-envelope text-sky-400"></i>
+                            <span>tu.correo@email.com</span>
+                            <i class="fa-solid fa-copy text-xs text-slate-500 group-hover:text-sky-400 ml-1"></i>
+                        </button>
+
+                        <a href="https://github.com/tu-usuario" target="_blank" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 hover:bg-slate-800 text-slate-300 hover:text-white transition text-sm font-medium">
+                            <i class="fa-brands fa-github text-slate-400 text-lg"></i>
+                            <span>GitHub</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 ml-1"></i>
+                        </a>
+
+                        <a href="https://wa.me/573000000000" target="_blank" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-900/20 border border-emerald-800/40 hover:bg-emerald-900/40 text-emerald-300 transition text-sm font-medium">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Code Card Preview -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl glow-effect">
+                        <!-- Card Header -->
+                        <div class="bg-slate-950 px-4 py-3 border-b border-slate-800/80 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500/80 inline-block"></span>
+                            </div>
+                            <span class="text-xs font-mono text-slate-500">DeveloperProfile.php</span>
+                        </div>
+                        <!-- Code Body -->
+                        <div class="p-5 font-mono text-xs sm:text-sm text-slate-300 leading-relaxed overflow-x-auto">
+                            <span class="text-purple-400">class</span> <span class="text-yellow-300">SoftwareDeveloper</span> <span class="text-purple-400">extends</span> <span class="text-sky-300">SenaGraduate</span> <br/>
+                            {<br/>
+                            &nbsp;&nbsp;<span class="text-purple-400">public string</span> <span class="text-sky-300">$specialty</span> = <span class="text-emerald-300">'Backend & Database'</span>;<br/>
+                            &nbsp;&nbsp;<span class="text-purple-400">public array</span> <span class="text-sky-300">$stack</span> = [<br/>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-emerald-300">'PHP'</span>, <span class="text-emerald-300">'Laravel'</span>, <span class="text-emerald-300">'MySQL'</span>, <span class="text-emerald-300">'REST_APIs'</span>,<br/>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-emerald-300">'Git'</span>, <span class="text-emerald-300">'HTML5/CSS3'</span>, <span class="text-emerald-300">'UML_Analysis'</span><br/>
+                            &nbsp;&nbsp;];<br/><br/>
+                            &nbsp;&nbsp;<span class="text-purple-400">public function</span> <span class="text-blue-400">getCoreStrengths</span>(): <span class="text-purple-400">array</span><br/>
+                            &nbsp;&nbsp;{<br/>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-purple-400">return</span> [<br/>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-emerald-300">'Pensamiento Analítico'</span>,<br/>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-emerald-300">'Resolución de Problemas'</span>,<br/>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-emerald-300">'Trabajo en Equipo'</span><br/>
+                            &nbsp;&nbsp;&nbsp;&nbsp;];<br/>
+                            &nbsp;&nbsp;}<br/>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="py-16 bg-slate-900/50 border-y border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <h2 class="text-3xl font-extrabold text-white flex items-center gap-3">
+                        <i class="fa-solid fa-layer-group text-sky-400"></i> Dominio Técnico & Skills
+                    </h2>
+                    <p class="text-slate-400 mt-2">Tecnologías aplicadas en proyectos de desarrollo y análisis de software.</p>
+                </div>
+
+                <!-- Interactive Skill Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="skill-filters">
+                    <button onclick="filterSkills('all')" class="skill-btn active px-3.5 py-1.5 text-xs font-mono rounded-lg border border-sky-500 bg-sky-500/20 text-sky-300 font-medium">Todos</button>
+                    <button onclick="filterSkills('backend')" class="skill-btn px-3.5 py-1.5 text-xs font-mono rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:text-slate-200">Backend & BD</button>
+                    <button onclick="filterSkills('tools')" class="skill-btn px-3.5 py-1.5 text-xs font-mono rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:text-slate-200">Herramientas</button>
+                    <button onclick="filterSkills('soft')" class="skill-btn px-3.5 py-1.5 text-xs font-mono rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:text-slate-200">Habilidades Blandas</button>
+                </div>
+            </div>
+
+            <!-- Grid of Progress Skill Bars -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="skills-grid">
+                <!-- PHP / Laravel -->
+                <div class="skill-card bg-slate-900 p-5 rounded-2xl border border-slate-800/80" data-category="backend">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-semibold text-slate-200 flex items-center gap-2">
+                            <i class="fa-brands fa-php text-purple-400 text-lg"></i> PHP & Framework Laravel
+                        </span>
+                        <span class="text-xs font-mono text-sky-400 font-bold">85%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-purple-500 to-sky-400 h-full rounded-full transition-all duration-1000" style="width: 85%;"></div>
+                    </div>
+                </div>
+
+                <!-- MySQL & SQL -->
+                <div class="skill-card bg-slate-900 p-5 rounded-2xl border border-slate-800/80" data-category="backend">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-semibold text-slate-200 flex items-center gap-2">
+                            <i class="fa-solid fa-database text-sky-400 text-lg"></i> MySQL & Modelado Relacional
+                        </span>
+                        <span class="text-xs font-mono text-sky-400 font-bold">80%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-sky-500 to-emerald-400 h-full rounded-full transition-all duration-1000" style="width: 80%;"></div>
+                    </div>
+                </div>
+
+                <!-- Git & GitHub -->
+                <div class="skill-card bg-slate-900 p-5 rounded-2xl border border-slate-800/80" data-category="tools">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-semibold text-slate-200 flex items-center gap-2">
+                            <i class="fa-brands fa-github text-slate-300 text-lg"></i> Git & Control de Versiones
+                        </span>
+                        <span class="text-xs font-mono text-sky-400 font-bold">85%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-orange-500 to-red-400 h-full rounded-full transition-all duration-1000" style="width: 85%;"></div>
+                    </div>
+                </div>
+
+                <!-- HTML5 & CSS3 -->
+                <div class="skill-card bg-slate-900 p-5 rounded-2xl border border-slate-800/80" data-category="tools">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-semibold text-slate-200 flex items-center gap-2">
+                            <i class="fa-brands fa-html5 text-orange-400 text-lg"></i> HTML5 & CSS3 Responsive
+                        </span>
+                        <span class="text-xs font-mono text-sky-400 font-bold">90%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-orange-400 to-yellow-400 h-full rounded-full transition-all duration-1000" style="width: 90%;"></div>
+                    </div>
+                </div>
+
+                <!-- Análisis UML & Requerimientos -->
+                <div class="skill-card bg-slate-900 p-5 rounded-2xl border border-slate-800/80" data-category="backend">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-semibold text-slate-200 flex items-center gap-2">
+                            <i class="fa-solid fa-diagram-project text-emerald-400 text-lg"></i> Levantamiento UML & Requerimientos
+                        </span>
+                        <span class="text-xs font-mono text-emerald-400 font-bold">80%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full rounded-full transition-all duration-1000" style="width: 80%;"></div>
+                    </div>
+                </div>
+
+                <!-- Habilidades Blandas / Soft Skills -->
+                <div class="skill-card bg-slate-900 p-5 rounded-2xl border border-slate-800/80" data-category="soft">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-semibold text-slate-200 flex items-center gap-2">
+                            <i class="fa-solid fa-brain text-purple-400 text-lg"></i> Lógica & Resolución de Problemas
+                        </span>
+                        <span class="text-xs font-mono text-purple-400 font-bold">95%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-purple-500 to-pink-500 h-full rounded-full transition-all duration-1000" style="width: 95%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="proyectos" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-3xl font-extrabold text-white flex items-center gap-3">
+                    <i class="fa-solid fa-laptop-code text-emerald-400"></i> Proyectos Destacados
+                </h2>
+                <p class="text-slate-400 mt-2">Aplicaciones y arquitecturas desarrolladas durante mi proceso de formación técnica.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden hover:border-sky-500/50 transition duration-300 flex flex-col group">
+                    <div class="h-48 bg-slate-950 relative overflow-hidden flex items-center justify-center border-b border-slate-800">
+                        <img src="http://googleusercontent.com/image_collection/image_retrieval/458621087971102627_0" alt="Sistema Backend" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                        <span class="absolute top-3 right-3 bg-sky-500/20 text-sky-300 border border-sky-500/40 px-2.5 py-1 rounded-md text-xs font-mono">
+                            Laravel + MySQL
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-sky-400 transition">Sistema de Gestión Backend</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Arquitectura lógica para administración de datos empresariales, consultas SQL optimizadas, relaciones de tablas y manejo de sesiones.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md text-xs font-mono">PHP 8</span>
+                                <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md text-xs font-mono">Laravel</span>
+                                <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md text-xs font-mono">MySQL</span>
+                            </div>
+                            <button onclick="openProjectModal('Sistema de Gestión Backend', 'Plataforma web enfocada en la gestión de registros empresariales. Implementa controladores MVC, migraciones de base de datos relacional en MySQL y validación estricta de formulación.', ['PHP', 'Laravel', 'MySQL', 'Git'])" class="w-full py-2 bg-slate-800 hover:bg-sky-600 text-slate-200 hover:text-white rounded-xl text-xs font-mono font-medium transition text-center">
+                                Ver Detalles del Proyecto &rarr;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden hover:border-emerald-500/50 transition duration-300 flex flex-col group">
+                    <div class="h-48 bg-slate-950 relative overflow-hidden flex items-center justify-center border-b border-slate-800">
+                        <img src="http://googleusercontent.com/image_collection/image_retrieval/14517140322337339580_0" alt="API E-Bikes" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                        <span class="absolute top-3 right-3 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2.5 py-1 rounded-md text-xs font-mono">
+                            REST API
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition">API de Movilidad / E-Bikes</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                API RESTful para gestión de flota de bicicletas eléctricas, estaciones, estados de disponibilidad y reservas de usuarios.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md text-xs font-mono">REST API</span>
+                                <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md text-xs font-mono">Laravel</span>
+                                <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md text-xs font-mono">JSON</span>
+                            </div>
+                            <button onclick="openProjectModal('API de Movilidad / E-Bikes', 'API RESTful para la reserva y monitoreo de bicicletas eléctricas. Incluye respuestas estructuradas en formato JSON, códigos de estado HTTP estandarizados y filtrado eficiente de datos.', ['Laravel', 'REST API', 'JSON', 'MySQL'])" class="w-full py-2 bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white rounded-xl text-xs font-mono font-medium transition text-center">
+                                Ver Detalles del Proyecto &rarr;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden hover:border-purple-500/50 transition duration-300 flex flex-col group">
+                    <div class="h-48 bg-slate-950 relative overflow-hidden flex items-center justify-center border-b border-slate-800">
+                        <div class="text-center p-6">
+                            <i class="fa-solid fa-diagram-project text-5xl text-purple-400 mb-3"></i>
+                            <div class="text-xs font-mono text-slate-400">Modelo Entidad-Relación (DER)</div>
+                        </div>
+                        <span class="absolute top-3 right-3 bg-purple-500/20 text-purple-300 border border-purple-500/40 px-2.5 py-1 rounded-md text-xs font-mono">
+                            UML & BD
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-purple-400 transition">Análisis & Diagramado UML</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Levantamiento formal de requerimientos de software, especificación de casos de uso y diseño de esquemas relacionales normalizados.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md text-xs font-mono">UML</span>
+                                <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md text-xs font-mono">MySQL Workbench</span>
+                                <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md text-xs font-mono">Requerimientos</span>
+                            </div>
+                            <button onclick="openProjectModal('Análisis & Diagramado UML', 'Documentación integral de arquitectura de software previa al código: diagramas de casos de uso, modelo Entidad-Relación (DER) en tercera forma normal (3FN) y diccionario de datos.', ['UML', 'MySQL Workbench', 'Casos de Uso'])" class="w-full py-2 bg-slate-800 hover:bg-purple-600 text-slate-200 hover:text-white rounded-xl text-xs font-mono font-medium transition text-center">
+                                Ver Detalles del Proyecto &rarr;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TERMINAL WIDGET SECTION -->
+    <section id="terminal" class="py-16 bg-slate-900/60 border-y border-slate-800/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-white font-mono flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-terminal text-emerald-400"></i> Terminal Interactivo
+                </h2>
+                <p class="text-slate-400 text-sm mt-1">Escribe o haz clic en un comando para explorar mi perfil mediante líneas de comandos.</p>
+            </div>
+
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl font-mono text-xs sm:text-sm">
+                <!-- Terminal Bar -->
+                <div class="bg-slate-900 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                    </div>
+                    <span class="text-slate-500 text-xs">guest@dev-portfolio:~</span>
+                    <span class="text-xs text-slate-600">bash</span>
+                </div>
+
+                <!-- Terminal Quick Action Buttons -->
+                <div class="bg-slate-900/50 p-2.5 border-b border-slate-800/60 flex flex-wrap gap-2 text-xs">
+                    <span class="text-slate-500 self-center px-1">Comandos rápidos:</span>
+                    <button onclick="runTerminalCmd('help')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-sky-300 rounded">help</button>
+                    <button onclick="runTerminalCmd('about')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-emerald-300 rounded">about</button>
+                    <button onclick="runTerminalCmd('stack')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-purple-300 rounded">stack</button>
+                    <button onclick="runTerminalCmd('education')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-yellow-300 rounded">education</button>
+                    <button onclick="runTerminalCmd('contact')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-pink-300 rounded">contact</button>
+                    <button onclick="runTerminalCmd('clear')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-400 rounded">clear</button>
+                </div>
+
+                <!-- Terminal Output Window -->
+                <div id="terminal-output" class="p-5 space-y-3 min-h-[200px] max-h-[350px] overflow-y-auto text-slate-300">
+                    <p class="text-slate-500">Bienvenido al terminal interactivo. Escribe <span class="text-sky-400 font-bold">'help'</span> para ver los comandos disponibles.</p>
+                </div>
+
+                <!-- Command Input Line -->
+                <form id="terminal-form" onsubmit="handleTerminalSubmit(event)" class="p-3 bg-slate-900/90 border-t border-slate-800 flex items-center gap-2">
+                    <span class="text-emerald-400 font-bold">$</span>
+                    <input type="text" id="terminal-input" placeholder="Escribe 'help', 'about', 'stack'..." class="bg-transparent text-white focus:outline-none w-full text-xs sm:text-sm font-mono placeholder:text-slate-600" autocomplete="off">
+                    <button type="submit" class="text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 px-3 py-1 rounded hover:bg-emerald-500/30">Ejecutar</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE & EDUCATION SECTION -->
+    <section id="experiencia" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Education & Training -->
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+                        <i class="fa-solid fa-graduation-cap text-sky-400"></i> Formación Académica
+                    </h2>
+
+                    <div class="space-y-6 relative pl-6 border-l-2 border-slate-800">
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-sky-500 border-4 border-slate-950"></span>
+                            <span class="text-xs font-mono text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2 py-0.5 rounded">Técnico</span>
+                            <h3 class="text-lg font-bold text-white mt-1">Técnico en Desarrollo de Software</h3>
+                            <p class="text-emerald-400 text-sm font-medium">SENA (Servicio Nacional de Aprendizaje)</p>
+                            <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                                Formación intensiva orientada a la programación orientada a objetos, bases de datos relacionales (MySQL), ciclo de vida del software, arquitectura MVC y desarrollo web.
+                            </p>
+                        </div>
+
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 border-4 border-slate-950"></span>
+                            <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded">Técnico</span>
+                            <h3 class="text-lg font-bold text-white mt-1">Técnico en Monitoreo Ambiental</h3>
+                            <p class="text-emerald-400 text-sm font-medium">SENA</p>
+                            <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                                Competencias en rigor analítico, recolección metódica de datos y cumplimiento de normativas técnicas.
+                            </p>
+                        </div>
+
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-slate-700 border-4 border-slate-950"></span>
+                            <h3 class="text-lg font-bold text-slate-300 mt-1">Bachiller Académico</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Practical Experience & Transferable Skills -->
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+                        <i class="fa-solid fa-briefcase text-emerald-400"></i> Experiencia & Competencias
+                    </h2>
+
+                    <div class="space-y-6 relative pl-6 border-l-2 border-slate-800">
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-purple-500 border-4 border-slate-950"></span>
+                            <span class="text-xs font-mono text-purple-400 bg-purple-500/10 border border-purple-500/30 px-2 py-0.5 rounded">Operaciones & Logística</span>
+                            <h3 class="text-lg font-bold text-white mt-1">Auxiliar Logístico y de Servicios Generales</h3>
+                            <p class="text-purple-300 text-sm font-medium">Limpiemos Juntos / Servicios Empresariales</p>
+                            <ul class="text-slate-400 text-sm mt-2 space-y-1.5 list-disc pl-4">
+                                <li>Demostración de alto nivel de atención al detalle y prevención de errores.</li>
+                                <li>Trabajo eficiente en equipos multidisciplinarios bajo metas de calidad.</li>
+                                <li>Resolución rápida y pragmática de contingencias operativas.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-10 bg-slate-950 border-t border-slate-800/80 text-center text-xs text-slate-500 font-mono">
+        <div class="max-w-6xl mx-auto px-4">
+            <p>Diseñado y desarrollado para ser alojado en <span class="text-slate-300 font-bold">GitHub Pages</span>.</p>
+            <p class="mt-2 text-slate-600">&copy; <span id="year"></span> | Técnico en Desarrollo de Software</p>
+        </div>
+    </footer>
+
+    <!-- DEPLOY GUIDE MODAL FOR GITHUB PAGES -->
+    <div id="deploy-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeDeployGuideModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-xl font-bold text-white flex items-center gap-2 mb-4">
+                <i class="fa-brands fa-github text-emerald-400"></i> Pasos para Publicar esta Web en GitHub Pages
+            </h3>
+            
+            <ol class="space-y-4 text-sm text-slate-300 leading-relaxed list-decimal pl-5">
+                <li>
+                    <strong>Guarda este archivo:</strong> Guarda este documento con el nombre exacto de <code class="text-sky-300 bg-slate-950 px-1.5 py-0.5 rounded">index.html</code>.
+                </li>
+                <li>
+                    <strong>Crea un repositorio en GitHub:</strong> Ve a tu cuenta de GitHub, crea un nuevo repositorio público (ejemplo: <code class="text-emerald-300 bg-slate-950 px-1.5 py-0.5 rounded">mi-portafolio</code> o en tu repositorio especial).
+                </li>
+                <li>
+                    <strong>Sube el archivo <code class="text-sky-300">index.html</code>:</strong> Haz clic en <em>Upload files</em> en GitHub, arrastra este archivo y confirma los cambios (*Commit*).
+                </li>
+                <li>
+                    <strong>Activa GitHub Pages:</strong>
+                    <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-400">
+                        <li>Ve a la pestaña <strong>Settings</strong> (Configuración) de tu repositorio.</li>
+                        <li>En el menú izquierdo, selecciona <strong>Pages</strong>.</li>
+                        <li>En <em>Branch / Rama</em>, selecciona <code class="text-slate-200">main</code> (o <code class="text-slate-200">master</code>) y la carpeta <code class="text-slate-200">/(root)</code>.</li>
+                        <li>Haz clic en <strong>Save</strong>.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>¡Listo!</strong> En 1 o 2 minutos, GitHub te dará un enlace público como: <br/>
+                    <code class="text-emerald-400 bg-slate-950 px-2 py-1 rounded block mt-1 font-mono">https://tu-usuario.github.io/mi-portafolio/</code>
+                </li>
+            </ol>
+
+            <div class="mt-6 pt-4 border-t border-slate-800 text-right">
+                <button onclick="closeDeployGuideModal()" class="px-5 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-xs font-mono font-medium">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div id="project-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+            <button onclick="closeProjectModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 id="modal-title" class="text-xl font-bold text-white mb-2"></h3>
+            <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed mb-4"></p>
+            <div id="modal-tags" class="flex flex-wrap gap-2 mb-6"></div>
+            <div class="text-right">
+                <button onclick="closeProjectModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-mono">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Skill Filters Logic
+        function filterSkills(category) {
+            const cards = document.querySelectorAll('.skill-card');
+            const btns = document.querySelectorAll('.skill-btn');
+
+            btns.forEach(btn => {
+                btn.classList.remove('active', 'border-sky-500', 'bg-sky-500/20', 'text-sky-300');
+                btn.classList.add('border-slate-800', 'bg-slate-900', 'text-slate-400');
+            });
+
+            event.target.classList.add('active', 'border-sky-500', 'bg-sky-500/20', 'text-sky-300');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Copy to clipboard helper
+        function copyToClipboard(text, message) {
+            const input = document.createElement('input');
+            input.value = text;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            document.body.removeChild(input);
+            alert(message);
+        }
+
+        // Modals
+        function openDeployGuideModal() {
+            document.getElementById('deploy-modal').classList.remove('hidden');
+        }
+        function closeDeployGuideModal() {
+            document.getElementById('deploy-modal').classList.add('hidden');
+        }
+
+        function openProjectModal(title, desc, tags) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-desc').textContent = desc;
+            
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = '';
+            tags.forEach(tag => {
+                const badge = document.createElement('span');
+                badge.className = 'bg-sky-500/10 border border-sky-500/30 text-sky-300 px-2.5 py-1 rounded-md text-xs font-mono';
+                badge.textContent = tag;
+                tagsContainer.appendChild(badge);
+            });
+
+            document.getElementById('project-modal').classList.remove('hidden');
+        }
+        function closeProjectModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+        }
+
+        // Terminal Widget Engine
+        const terminalOutput = document.getElementById('terminal-output');
+
+        function runTerminalCmd(cmd) {
+            const cleanCmd = cmd.trim().toLowerCase();
+            
+            // Render Command Prompt
+            const pCmd = document.createElement('p');
+            pCmd.className = 'text-emerald-400 font-bold';
+            pCmd.innerHTML = `<span class="text-slate-500">$</span> ${cleanCmd}`;
+            terminalOutput.appendChild(pCmd);
+
+            const pRes = document.createElement('div');
+            pRes.className = 'text-slate-300 pl-3 border-l-2 border-slate-800 py-1';
+
+            switch(cleanCmd) {
+                case 'help':
+                    pRes.innerHTML = `
+                        <p class="text-sky-400 font-bold mb-1">Comandos disponibles:</p>
+                        <p><span class="text-emerald-400">about</span> - Resumen del perfil profesional</p>
+                        <p><span class="text-emerald-400">stack</span> - Tecnologías de desarrollo</p>
+                        <p><span class="text-emerald-400">education</span> - Títulos y formación SENA</p>
+                        <p><span class="text-emerald-400">contact</span> - Canales directos de contacto</p>
+                        <p><span class="text-emerald-400">clear</span> - Limpiar pantalla del terminal</p>
+                    `;
+                    break;
+
+                case 'about':
+                    pRes.innerHTML = 'Técnico en Desarrollo de Software (SENA). Enfocado en arquitectura backend, lógica de negocios en PHP (Laravel) y diseño de bases de datos relacionales con MySQL.';
+                    break;
+
+                case 'stack':
+                    pRes.innerHTML = 'PHP | Laravel | MySQL | REST APIs | HTML5 | CSS3 | Git & GitHub | Levantamiento de Requerimientos UML';
+                    break;
+
+                case 'education':
+                    pRes.innerHTML = '• Técnico en Desarrollo de Software - SENA<br/>• Técnico en Monitoreo Ambiental - SENA<br/>• Bachiller Académico';
+                    break;
+
+                case 'contact':
+                    pRes.innerHTML = '📧 Correo: tu.correo@email.com<br/>🐙 GitHub: github.com/tu-usuario<br/>💬 WhatsApp: +57 300 000 0000';
+                    break;
+
+                case 'clear':
+                    terminalOutput.innerHTML = '';
+                    return;
+
+                default:
+                    pRes.innerHTML = `<span class="text-red-400">Comando no reconocido: '${cleanCmd}'</span>. Escribe <span class="text-sky-400">'help'</span> para ver opciones.`;
+            }
+
+            terminalOutput.appendChild(pRes);
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        }
+
+        function handleTerminalSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('terminal-input');
+            if (input.value.trim() !== '') {
+                runTerminalCmd(input.value);
+                input.value = '';
+            }
+        }
+    </script>
+</body>
+</html>
